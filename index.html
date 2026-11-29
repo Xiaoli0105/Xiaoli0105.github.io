@@ -1,32 +1,547 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <!-- 这里改浏览器标签页的标题 -->
-    <title>我的专属小网页</title>
-    <style>
-        /* 这里改整个页面的背景颜色 */
-        body {
-            background-color: #f3e5f5;
-            font-family: 微软雅黑;
-            padding: 50px;
-        }
-        /* 这里改大标题的颜色和字号 */
-        h1 {
-            color: #2c3e50;
-            font-size: 48px;
-        }
-        /* 这里改正文的颜色和字号 */
-        p {
-            color: #34495e;
-            font-size: 24px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板栗的小小星球 · 个人主页</title>
+<script src="https://aisearch-task.bj.bcebos.com/static/tailwindcss-3.4.17.js"></script>
+<style>
+  :root{
+    --cream:#FFFBF6;
+    --pink:#FF7E97;
+    --pink-deep:#E8577A;
+    --pink-soft:#FFE4EA;
+    --peach:#FFB072;
+    --mint:#3FC0AA;
+    --mint-soft:#DDF4EF;
+    --sunny:#F5B32B;
+    --sunny-soft:#FFF2D4;
+    --sky:#5AA9E6;
+    --sky-soft:#E1F0FF;
+    --ink:#3B3850;
+    --muted:#7A7690;
+    --line:#F1EAF1;
+    --font-cn:'PingFang SC','HarmonyOS Sans SC','YouYuan','Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--font-cn);
+    color:var(--ink);
+    background-color:var(--cream);
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(255,126,151,.13), transparent 40%),
+      radial-gradient(circle at 92% 2%, rgba(63,192,170,.13), transparent 36%),
+      radial-gradient(circle at 50% 104%, rgba(245,179,43,.13), transparent 42%);
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(59,56,80,.055) 1px, transparent 1px);
+    background-size:24px 24px;
+  }
+  section[id]{scroll-margin-top:90px;}
+
+  /* ---------- 入场动画 ---------- */
+  @keyframes riseIn{
+    from{opacity:.92;transform:translateY(16px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .rise{animation:riseIn .65s cubic-bezier(.2,.8,.2,1) both;}
+  .rise-1{animation-delay:.04s;}
+  .rise-2{animation-delay:.11s;}
+  .rise-3{animation-delay:.18s;}
+  .rise-4{animation-delay:.25s;}
+  .rise-5{animation-delay:.32s;}
+
+  /* ---------- 导航 ---------- */
+  .nav-link{
+    display:block;padding:7px 9px;border-radius:999px;white-space:nowrap;
+    font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;
+    transition:background .25s,color .25s;
+  }
+  .nav-link:hover{background:var(--pink-soft);color:#C24A63;}
+  @media(min-width:768px){
+    .nav-link{font-size:14px;padding:8px 15px;}
+  }
+
+  /* ---------- 按钮 ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;
+    border-radius:999px;padding:12px 22px;
+    font-size:15px;font-weight:800;text-decoration:none;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s;
+  }
+  .btn-primary{background:var(--pink);color:#fff;box-shadow:0 12px 26px -12px rgba(255,126,151,.95);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(255,126,151,1);}
+  .btn-ghost{background:#fff;color:var(--ink);border:2px solid var(--line);}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:#FFD3DD;background:#FFFBFD;}
+
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;
+    border-radius:999px;padding:6px 13px;
+    font-size:13px;font-weight:700;
+    background:#fff;border:2px solid var(--line);color:var(--muted);
+  }
+  .chip-pink{background:var(--pink-soft);border-color:#FFD3DD;color:#C24A63;}
+  .chip-mint{background:var(--mint-soft);border-color:#C6EBE3;color:#2A8E7C;}
+  .chip-sunny{background:var(--sunny-soft);border-color:#FFE3AE;color:#A97812;}
+  .chip-sky{background:var(--sky-soft);border-color:#CDE5FB;color:#2C6FA8;}
+
+  /* ---------- 首屏 ---------- */
+  .hero-card{
+    position:relative;
+    background:linear-gradient(150deg,#FFFFFF 0%,#FFF1F4 100%);
+    border:2px solid #fff;border-radius:38px;padding:20px;
+    box-shadow:0 26px 54px -30px rgba(255,126,151,.75);
+    display:grid;place-items:center;
+  }
+  .hero-dot{position:absolute;border-radius:999px;}
+  .eyebrow{
+    margin:0;font-size:12px;font-weight:900;letter-spacing:.22em;
+    color:var(--pink-deep);text-transform:uppercase;
+  }
+  .hl{
+    color:var(--pink-deep);padding:0 3px;border-radius:6px;
+    background:linear-gradient(transparent 62%, rgba(255,201,77,.6) 62%);
+  }
+
+  /* ---------- 区块标题 ---------- */
+  .sec-title{margin:0;font-size:26px;font-weight:900;letter-spacing:-.01em;}
+  .sec-sub{margin:6px 0 0;font-size:14px;color:var(--muted);}
+  .sec-emoji{
+    display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;
+    border-radius:14px;background:#fff;border:2px solid var(--line);font-size:20px;
+    box-shadow:0 10px 22px -16px rgba(59,56,80,.5);
+  }
+  @media(min-width:768px){
+    .sec-title{font-size:34px;}
+  }
+
+  /* ---------- 面板与卡片 ---------- */
+  .panel{
+    background:#fff;border:2px solid var(--line);border-radius:28px;padding:22px;
+    box-shadow:0 20px 44px -34px rgba(59,56,80,.55);
+  }
+  @media(min-width:768px){.panel{padding:28px;}}
+
+  .mini-card{
+    display:flex;align-items:flex-start;gap:13px;
+    background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;
+  }
+  .mini-card:hover{transform:translateY(-4px);border-color:#FFD3DD;box-shadow:0 18px 36px -26px rgba(59,56,80,.5);}
+  .mini-ico{
+    display:grid;place-items:center;flex-shrink:0;
+    width:40px;height:40px;border-radius:14px;font-size:19px;
+  }
+  .mini-t{margin:0;font-size:15px;font-weight:800;}
+  .mini-d{margin:5px 0 0;font-size:14px;line-height:1.6;color:var(--muted);}
+
+  /* ---------- 作品区 ---------- */
+  .work-tab{
+    border:2px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:9px 20px;font-size:14px;font-weight:800;
+    cursor:pointer;font-family:inherit;
+    transition:background .25s,color .25s,border-color .25s,transform .25s,box-shadow .25s;
+  }
+  .work-tab:hover{border-color:#FFD3DD;color:#C24A63;}
+  .work-tab.is-active{
+    background:var(--pink);border-color:var(--pink);color:#fff;
+    box-shadow:0 12px 26px -14px rgba(255,126,151,.95);
+  }
+  .work-card{
+    background:#fff;border:2px solid var(--line);border-radius:26px;overflow:hidden;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;
+  }
+  .work-card:hover{transform:translateY(-6px);border-color:#FFD3DD;box-shadow:0 24px 46px -28px rgba(59,56,80,.55);}
+  .work-cover{height:138px;display:grid;place-items:center;font-size:50px;line-height:1;}
+  .work-body{padding:16px 18px 20px;}
+  .work-t{margin:0;font-size:17px;font-weight:800;}
+  .work-d{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--muted);}
+  .work-tag{
+    display:inline-block;margin-top:12px;font-size:12px;font-weight:700;
+    color:#C24A63;background:var(--pink-soft);border-radius:999px;padding:4px 11px;
+  }
+  .cv-pink{background:linear-gradient(135deg,#FFE3E9,#FFC6D3);}
+  .cv-mint{background:linear-gradient(135deg,#E0F6F1,#B9EBE1);}
+  .cv-sunny{background:linear-gradient(135deg,#FFF3D7,#FFE0A6);}
+  .cv-peach{background:linear-gradient(135deg,#FFEBDA,#FFD0AB);}
+  .cv-sky{background:linear-gradient(135deg,#E4F1FF,#C4E2FB);}
+  .cv-berry{background:linear-gradient(135deg,#FFE0E6,#FFB8CA);}
+  .is-hidden{display:none !important;}
+
+  /* ---------- 日常横滑 ---------- */
+  .daily-track{
+    display:flex;gap:16px;overflow-x:auto;padding:6px 4px 18px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  }
+  .daily-card{
+    min-width:238px;max-width:238px;scroll-snap-align:start;
+    background:#fff;border:2px solid var(--line);border-radius:24px;padding:18px;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s;
+  }
+  .daily-card:hover{transform:translateY(-4px);border-color:#FFD3DD;}
+  .daily-time{font-size:12px;font-weight:900;letter-spacing:.14em;color:var(--pink-deep);}
+  .daily-t{margin:10px 0 0;font-size:16px;font-weight:800;}
+  .daily-d{margin:7px 0 0;font-size:14px;line-height:1.65;color:var(--muted);}
+  .daily-ico{font-size:26px;line-height:1;}
+
+  /* ---------- 联系 ---------- */
+  .round-btn{
+    display:grid;place-items:center;width:56px;height:56px;border-radius:999px;
+    background:#fff;border:2px solid var(--line);color:var(--ink);text-decoration:none;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .25s,color .25s;
+  }
+  .round-btn:hover{transform:translateY(-4px);border-color:#FFD3DD;background:#FFFBFD;color:#C24A63;}
+
+  /* ---------- 点赞 ---------- */
+  .like-btn{
+    display:inline-flex;align-items:center;gap:9px;
+    border:2px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:11px 22px;font-size:15px;font-weight:800;
+    font-family:inherit;cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,color .25s,box-shadow .25s;
+  }
+  .like-btn:hover{transform:translateY(-2px);border-color:#FFD3DD;color:#C24A63;}
+  .like-btn.is-liked{
+    background:var(--pink);border-color:var(--pink);color:#fff;
+    box-shadow:0 14px 28px -14px rgba(255,126,151,.95);
+  }
+  .like-btn.is-liked .like-heart{animation:pop .4s cubic-bezier(.2,.8,.2,1);}
+  @keyframes pop{0%{transform:scale(1);}45%{transform:scale(1.35);}100%{transform:scale(1);}}
+
+  .foot-link{color:var(--muted);text-decoration:none;font-weight:700;transition:color .25s;}
+  .foot-link:hover{color:var(--pink-deep);}
+</style>
 </head>
 <body>
-    <!-- 这里直接改大标题的文字 -->
-    <h1>欢迎来到我的第一个网页！</h1>
-    <!-- 这里直接改正文的文字 -->
-    <p>我终于学会自己改网页代码啦，太有成就感了！</p>
+
+<!-- ================= 导航 ================= -->
+<header class="sticky top-0 z-40">
+  <div class="mx-auto w-full max-w-[1080px] px-4">
+    <nav class="mt-3 flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-[0_10px_30px_-18px_rgba(59,56,80,.5)] backdrop-blur-md md:px-4">
+      <a href="#top" class="flex shrink-0 items-center gap-2">
+        <span class="grid h-[34px] w-[34px] place-items-center rounded-full bg-[var(--pink-soft)] text-[17px] leading-none">🌸</span>
+        <span class="text-[15px] font-black tracking-tight md:text-[16px]">板栗</span>
+      </a>
+      <ul class="flex items-center gap-0.5 md:gap-1">
+        <li><a href="#about" class="nav-link">关于我</a></li>
+        <li><a href="#works" class="nav-link">作品</a></li>
+        <li><a href="#daily" class="nav-link">日常</a></li>
+        <li><a href="#contact" class="nav-link">联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="relative z-10">
+
+  <!-- ================= 首屏 ================= -->
+  <section id="top" class="mx-auto w-full max-w-[1080px] px-4 pt-8 md:pt-16">
+    <div class="grid items-center gap-8 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] md:gap-12">
+
+      <div class="rise rise-1">
+        <div class="hero-card">
+          <span class="hero-dot" style="top:18px;right:22px;width:16px;height:16px;background:var(--sunny);"></span>
+          <span class="hero-dot" style="bottom:24px;left:20px;width:11px;height:11px;background:var(--mint);"></span>
+          <img src="banli.jpg" alt="我的头像" style="display:block;width:100%;max-width:196px;aspect-ratio:1/1;object-fit:cover;border-radius:28px;">
+        </div>
+      </div>
+
+      <div class="rise rise-2">
+        <p class="eyebrow">Hello · 欢迎光临</p>
+        <h1 class="mt-3 text-[34px] font-black leading-[1.16] tracking-tight md:text-[52px]">
+          你好，我是 <span class="hl">板栗</span>
+        </h1>
+        <p class="mt-4 max-w-[560px] text-[16px] leading-[1.72] text-[var(--muted)] md:text-[17px]">
+         一个喜欢创造美好事物的板栗，即使有时候不那么完美。
+        </p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="chip chip-pink">🎨 手绘</span>
+          <span class="chip chip-mint">📷 摄影</span>
+          <span class="chip chip-sunny">🎧 音乐</span>
+          <span class="chip chip-sky">🚶‍➡️运动</span>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#works" class="btn btn-primary">
+            看看我的作品
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="h-[17px] w-[17px] shrink-0"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+          </a>
+          <a href="#contact" class="btn btn-ghost">给我留言</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 关于我 ================= -->
+  <section id="about" class="mx-auto w-full max-w-[1080px] px-4 pt-16 md:pt-24">
+    <div class="rise rise-1">
+      <span class="sec-emoji">🌷</span>
+      <h2 class="sec-title">关于我</h2>
+      <p class="sec-sub">一点小小的自我介绍</p>
+    </div>
+
+    <div class="mt-7 grid gap-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div class="panel rise rise-2">
+        <p class="m-0 text-[16px] leading-[1.78] md:text-[17px]">
+          你好呀，我是板栗。我平时喜欢画点小东西、拍拍身边的风景，
+          最近新学了做网页，这是我做的第一个个人网页哟~
+        </p>
+        <p class="mt-4 text-[16px] leading-[1.78] text-[var(--muted)] md:text-[17px]">
+          这个小站就是我的练习场——从最简单的白底黑字，慢慢加上了颜色、
+          圆角和排版。它还不完美，但每改一次都觉得好有意思呀。
+        </p>
+        <div class="mt-6 h-px w-full bg-[var(--line)]"></div>
+        <p class="mt-5 mb-3 text-[13px] font-black tracking-widest text-[var(--muted)]">我会一点点的</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="chip chip-pink">乒乓球</span>
+          <span class="chip chip-mint">尤克里里</span>
+          <span class="chip chip-sunny">烘焙</span>
+          <span class="chip chip-sky">手绘</span>
+          <span class="chip chip-pink">摄影</span>
+          <span class="chip chip-mint">吹牛</span>
+        </div>
+      </div>
+
+      <div class="grid gap-4 rise rise-3">
+        <div class="mini-card">
+          <span class="mini-ico" style="background:var(--pink-soft);">✏️</span>
+          <div>
+            <p class="mini-t">正在学</p>
+            <p class="mini-d">AI、自由泳</p>
+          </div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" style="background:var(--mint-soft);">☕</span>
+          <div>
+            <p class="mini-t">喜欢什么</p>
+            <p class="mini-d">美食、运动、画画、拍照、听歌，还有安静地发呆</p>
+          </div>
+        </div>
+        <div class="mini-card">
+          <span class="mini-ico" style="background:var(--sunny-soft);">⭐</span>
+          <div>
+            <p class="mini-t">小目标</p>
+            <p class="mini-d">每天都学会玩一点新东西</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 我的作品 ================= -->
+  <section id="works" class="mx-auto w-full max-w-[1080px] px-4 pt-16 md:pt-24">
+    <div class="rise rise-1">
+      <span class="sec-emoji">🎈</span>
+      <h2 class="sec-title">我的作品</h2>
+      <p class="sec-sub">画过的、拍下的、写下的，都在这里</p>
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-2 rise rise-2" role="tablist" aria-label="作品分类">
+      <button type="button" class="work-tab is-active" role="tab" aria-selected="true" data-filter="all">全部</button>
+      <button type="button" class="work-tab" role="tab" aria-selected="false" data-filter="design">绘画</button>
+      <button type="button" class="work-tab" role="tab" aria-selected="false" data-filter="photo">摄影</button>
+      <button type="button" class="work-tab" role="tab" aria-selected="false" data-filter="word">文字</button>
+    </div>
+
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="work-card rise rise-1" data-cat="design">
+        <img src="jianlan.jpg" alt="作品封面" style="display:block;width:100%;height:138px;object-fit:cover;">
+        <div class="work-body">
+          <h3 class="work-t">剑兰</h3>
+          <p class="work-d">就让冷风吹，雨纷飞~</p>
+          <span class="work-tag">设计</span>
+        </div>
+      </article>
+
+      <article class="work-card rise rise-2" data-cat="photo">
+        <img src="shu.jpg" alt="作品封面" style="display:block;width:100%;height:138px;object-fit:cover;">
+        <div class="work-body">
+          <h3 class="work-t">公园的午后</h3>
+          <p class="work-d">阳光穿过树叶，随手拍下的一张。</p>
+          <span class="work-tag">摄影</span>
+        </div>
+      </article>
+
+      <article class="work-card rise rise-3" data-cat="word">
+        <img src="zhaichao.jpg" alt="作品封面" style="display:block;width:100%;height:138px;object-fit:cover;">
+        <div class="work-body">
+          <h3 class="work-t">几行小句子</h3>
+          <p class="work-d">好诗意好梦幻的句子哟</p>
+          <span class="work-tag">文字</span>
+        </div>
+      </article>
+
+      <article class="work-card rise rise-1" data-cat="design">
+        <img src="ma.jpg" alt="作品封面" style="display:block;width:100%;height:138px;object-fit:cover;">
+        <div class="work-body">
+          <h3 class="work-t">骏马</h3>
+          <p class="work-d">放马过来</p>
+          <span class="work-tag">设计</span>
+        </div>
+      </article>
+
+      <article class="work-card rise rise-2" data-cat="photo">
+        <img src="riluo.jpg" alt="作品封面" style="display:block;width:100%;height:138px;object-fit:cover;">
+        <div class="work-body">
+          <h3 class="work-t">日落</h3>
+          <p class="work-d">蓝调和火红的晚霞</p>
+          <span class="work-tag">摄影</span>
+        </div>
+      </article>
+
+      <article class="work-card rise rise-3" data-cat="word">
+        <img src="shufa.jpg" alt="作品封面" style="display:block;width:100%;height:138px;object-fit:cover;">
+        <div class="work-body">
+          <h3 class="work-t">书法课</h3>
+          <p class="work-d">水满则溢，月满则亏！</p>
+          <span class="work-tag">文字</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 我的日常 ================= -->
+  <section id="daily" class="mx-auto w-full max-w-[1080px] px-4 pt-16 md:pt-24">
+    <div class="rise rise-1">
+      <span class="sec-emoji">🍃</span>
+      <h2 class="sec-title">我的日常</h2>
+      <p class="sec-sub">平平淡淡</p>
+    </div>
+
+    <div class="daily-track mt-6 rise rise-2">
+      <div class="daily-card">
+        <p class="daily-ico">🌤️</p>
+        <p class="daily-time">MORNING</p>
+        <h3 class="daily-t"></h3>
+        <p class="daily-d">吃一顿丰盛的早餐嘿嘿嘿</p>
+      </div>
+      <div class="daily-card">
+        <p class="daily-ico">🌿</p>
+        <p class="daily-time">AFTERNOON</p>
+        <h3 class="daily-t">去公园走走</h3>
+        <p class="daily-d">天气好的话就出门，拍拍花草和路过的小猫。</p>
+      </div>
+      <div class="daily-card">
+        <p class="daily-ico">💻</p>
+        <p class="daily-time">EVENING</p>
+        <h3 class="daily-t">学习工作</h3>
+        <p class="daily-d">处理一些简单的工作，学习一些新知识</p>
+      </div>
+      <div class="daily-card">
+        <p class="daily-ico">🎬</p>
+        <p class="daily-time">WEEKEND</p>
+        <h3 class="daily-t">看展和电影</h3>
+        <p class="daily-d">周末喜欢去逛展，或者宅在家里看一部电影。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 联系 ================= -->
+  <section id="contact" class="mx-auto w-full max-w-[1080px] px-4 pt-16 md:pt-24">
+    <div class="rise rise-1">
+      <span class="sec-emoji">💌</span>
+      <h2 class="sec-title">联系我</h2>
+      <p class="sec-sub">想聊聊天的话，随时找我</p>
+    </div>
+
+    <div class="panel mt-7 text-center rise rise-2 md:px-10">
+      <p class="mx-auto max-w-[520px] text-[16px] leading-[1.78] md:text-[17px]">
+        如果你对我的作品感兴趣，或者只是想打个招呼，都可以给我发消息，
+        我看到一定会回的！
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="mailto:1271363008@qq.com" class="round-btn" aria-label="发邮件给我">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[22px] w-[22px] shrink-0"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        </a>
+        <a href="https://github.com/Xiaoli0105" class="round-btn" aria-label="我的代码主页">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="h-[22px] w-[22px] shrink-0"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path></svg>
+        </a>
+        <a href="#" class="round-btn" aria-label="我的相册主页">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-[22px] w-[22px] shrink-0"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13" r="3.4"></circle></svg>
+        </a>
+      </div>
+      <p class="mt-6 text-[13px] text-[var(--muted)]">期待您的来信~</p>
+    </div>
+  </section>
+
+  <!-- ================= 点赞 ================= -->
+  <section class="mx-auto w-full max-w-[1080px] px-4 pt-16 md:pt-24">
+    <div class="panel flex flex-col items-center gap-5 text-center rise rise-1">
+      <p class="m-0 text-[17px] font-extrabold md:text-[19px]">如果你喜欢这个小站，点个爱心吧</p>
+      <button type="button" id="likeBtn" class="like-btn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="like-heart h-[19px] w-[19px] shrink-0"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1l8.8 8.8 8.8-8.8a5 5 0 0 0 0-7.1z"></path></svg>
+        <span id="likeNum">0</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= 页脚 ================= -->
+<footer class="relative z-10 mx-auto w-full max-w-[1080px] px-4 pb-14 pt-14 md:pt-20">
+  <div class="flex flex-col items-center gap-3 text-center">
+    <span class="grid h-[38px] w-[38px] place-items-center rounded-full bg-[var(--pink-soft)] text-[18px] leading-none">🌸</span>
+    <p class="m-0 text-[14px] font-bold">板栗的小小星球</p>
+    <p class="m-0 text-[12px] text-[var(--muted)]">诞生于2026.11.29 星期日 </p>
+    <p class="m-0 mt-1 flex items-center gap-4 text-[13px]">
+      <a href="#top" class="foot-link">回到顶部</a>
+      <a href="#works" class="foot-link">看看作品</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 作品分类筛选 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.work-tab'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.work-card'));
+
+  function renderWorks(filter){
+    tabs.forEach(function(tab){
+      var on = tab.getAttribute('data-filter') === filter;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.classList.toggle('is-active', on);
+    });
+    cards.forEach(function(card){
+      var cats = (card.getAttribute('data-cat') || '').split(/\s+/);
+      var show = filter === 'all' || cats.indexOf(filter) !== -1;
+      card.classList.toggle('is-hidden', !show);
+    });
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      renderWorks(tab.getAttribute('data-filter'));
+    });
+  });
+  renderWorks('all');
+
+  /* ---------- 点赞 ---------- */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  var liked = false;
+  var count = 0;
+
+  function renderLike(){
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeBtn.classList.toggle('is-liked', liked);
+    likeNum.textContent = String(count);
+  }
+
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    count += liked ? 1 : -1;
+    if (count < 0) { count = 0; }
+    renderLike();
+  });
+  renderLike();
+})();
+</script>
 </body>
 </html>
